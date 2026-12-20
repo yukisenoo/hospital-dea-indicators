@@ -1,0 +1,120 @@
+{
+  "target": "東京科学大学病院",
+  "baseline_score": 0.840149831028439,
+  "baseline_rank": 21,
+  "peers": [
+    {
+      "dmu": "順天堂大学医学部附属順天堂医院",
+      "lambda": 0.05976514984678203
+    },
+    {
+      "dmu": "東海大学医学部付属病院",
+      "lambda": 0.9330681934216822
+    }
+  ],
+  "projected_outputs": {
+    "inpatient_day_avg": 793.9060098167444,
+    "outpatient_day_avg": 2462.298894314691
+  },
+  "baseline_scores": {
+    "順天堂大学医学部附属順天堂医院": 1.0,
+    "東邦大学医療センター大森病院": 1.0000000000000002,
+    "聖マリアンナ医科大学病院": 1.0,
+    "東海大学医学部付属病院": 1.0,
+    "東京慈恵会医科大学附属病院": 0.9999999999999996,
+    "慶應義塾大学病院": 1.0,
+    "獨協医科大学病院": 1.0,
+    "埼玉医科大学病院": 1.0,
+    "防衛医科大学校病院": 0.9999999999999998,
+    "日本大学医学部附属板橋病院": 0.9863221778323528,
+    "群馬大学医学部附属病院": 0.9827998771006566,
+    "帝京大学医学部附属病院": 0.9586712279970255,
+    "横浜市立大学附属病院": 0.9558381995971131,
+    "筑波大学附属病院": 0.9260128710045027,
+    "東京医科大学病院": 0.9192866454868804,
+    "昭和医科大学病院": 0.9053222586609664,
+    "日本医科大学付属病院": 0.8714464710753476,
+    "杏林大学医学部付属病院": 0.8519727586724746,
+    "東京大学医学部附属病院": 0.8505234722453663,
+    "北里大学病院": 0.8466797627133432,
+    "東京科学大学病院": 0.840149831028439,
+    "自治医科大学附属病院": 0.821451022535812,
+    "千葉大学医学部附属病院": 0.8020428977589205
+  },
+  "scenario_count": 218,
+  "highest_score": 0.9934883364629296,
+  "comparisons": [
+    {
+      "indicator": "ambulance_acceptances",
+      "label": "救急車受入件数",
+      "count_with": 99,
+      "count_without": 119,
+      "mean_with": 0.9439850050017973,
+      "mean_without": 0.8134201241958865,
+      "difference": 0.13056488080591078
+    },
+    {
+      "indicator": "outpatient_day_avg",
+      "label": "1日平均外来患者数",
+      "count_with": 99,
+      "count_without": 119,
+      "mean_with": 0.9106282507158895,
+      "mean_without": 0.8411707012908854,
+      "difference": 0.06945754942500404
+    },
+    {
+      "indicator": "inpatient_day_avg",
+      "label": "1日平均入院患者数",
+      "count_with": 99,
+      "count_without": 119,
+      "mean_with": 0.9086172937989672,
+      "mean_without": 0.8428436822553839,
+      "difference": 0.0657736115435833
+    },
+    {
+      "indicator": "holiday_immediate_admissions",
+      "label": "休日→即入院",
+      "count_with": 99,
+      "count_without": 119,
+      "mean_with": 0.8995927249709503,
+      "mean_without": 0.8503515168265912,
+      "difference": 0.04924120814435917
+    },
+    {
+      "indicator": "emergency_inpatients",
+      "label": "救急医療入院患者数",
+      "count_with": 99,
+      "count_without": 119,
+      "mean_with": 0.8993895746195463,
+      "mean_without": 0.8505205242617928,
+      "difference": 0.04886905035775346
+    },
+    {
+      "indicator": "holiday_patients",
+      "label": "休日受診患者数",
+      "count_with": 99,
+      "count_without": 119,
+      "mean_with": 0.8697853421044315,
+      "mean_without": 0.8751492555138631,
+      "difference": -0.005363913409431653
+    },
+    {
+      "indicator": "night_out_of_hours_patients",
+      "label": "夜間・時間外受診",
+      "count_with": 99,
+      "count_without": 119,
+      "mean_with": 0.8637205048266615,
+      "mean_without": 0.8801947924088146,
+      "difference": -0.01647428758215308
+    },
+    {
+      "indicator": "night_out_of_hours_immediate_admissions",
+      "label": "夜間・時間外→即入院",
+      "count_with": 99,
+      "count_without": 119,
+      "mean_with": 0.8620314709813061,
+      "mean_without": 0.8815999550196565,
+      "difference": -0.01956848403835043
+    }
+  ]
+}

@@ -25,6 +25,8 @@ B・C・D病院を結ぶ青い線が、効率の基準となる「効率的フ�
 
 人員・病床・患者数は厚生労働省の[医療情報ネット](https://www.iryou.teikyouseido.mhlw.go.jp/)と[東京大学医学部附属病院の診療実績](https://www.h.u-tokyo.ac.jp/about/houkou/pdf/th_outline_2025-2026_202507.pdf#page=7)を基に集計しました。救急関連の6指標は[令和6年度病床機能報告](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/open_data_00018.html)の2023年4月から2024年3月までの実績です。
 
+[23病院の集計データ](data/hospitals.json) · [病院ごとの出典・観測年度・集計方法](docs/data.md)
+
 ## 入院・外来の患者数で比べた結果
 
 東京科学大学病院の効率値は0.8401で、23病院中21位でした。順天堂大学医学部附属順天堂医院と東海大学医学部付属病院が参照病院に選ばれました。下の表では、この2病院の実績を組み合わせた仮想病院と東京科学大学病院を比べます。
@@ -113,6 +115,43 @@ B・C・D病院を結ぶ青い線が、効率の基準となる「効率的フ�
 ## 計算方法
 
 規模に関して収穫一定を仮定するCCRモデルを使い、PythonのSciPy（`linprog`、HiGHS）で線形計画問題を解きました。基本分析は出力志向、218通りの比較は入力志向です。この条件では、出力志向で求めた最大倍率の逆数と入力志向の効率値が一致します。
+
+## 再現と検証
+
+[計算結果の要約](results/summary.json)には、23病院の基本分析と、8指標それぞれを含む場合・含まない場合の平均効率値を収録しています。再計算にはPython 3.13を使いました。
+
+```bash
+git clone https://github.com/yukisenoo/hospital-dea-indicators.git
+cd hospital-dea-indicators
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python compare_indicators.py
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+実行すると、基本分析（`baseline.json`）、218通りの病院別効率値（`scenarios.json`）、結果の要約（`summary.json`）を `outputs/` に保存します。効率値は丸める前の数値を保存するため、計算誤差で1をわずかに超えることがあります。1との差が $10^{-7}$ 未満なら同率1位と扱います。
+
+発表時の記録と照合し、基本分析の23病院と、指標を変えた全5,014件（218通り × 23病院）の効率値が一致することを確認しました。テストでは、入院・外来の2指標で入力志向と出力志向の効率値が一致すること、参照病院、各指標の平均差などを確認できます。
+
+<details>
+<summary>ファイル構成</summary>
+
+```text
+.
+├── README.md
+├── data/hospitals.json       # 23病院の入力3項目と出力候補8項目
+├── docs/
+│   ├── data.md               # 病院別の出典と集計方法
+│   └── frontier.png          # 仮想病院の図
+├── hospital_data.py          # データの読み込みと参照病院の抽出
+├── ccr_output.py             # 患者数の最大倍率と入出力の余裕を計算
+├── compare_indicators.py     # 基本分析と218通りの比較を実行
+├── requirements.txt          # 使用したライブラリとバージョン
+├── results/summary.json      # 比較用に保存した結果
+└── tests/test_indicators.py  # 再計算した結果を検証
+```
+
+</details>
 
 ---
 
